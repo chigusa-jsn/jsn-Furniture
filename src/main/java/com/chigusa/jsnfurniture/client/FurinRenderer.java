@@ -36,6 +36,14 @@ public class FurinRenderer implements BlockEntityRenderer<FurinBlockEntity> {
         float a = (float) Math.sin(t * 0.21 + be.phase) * amp;
         float b = (float) Math.sin(t * 0.13 + be.phase * 1.7) * amp * 0.5f;
         pose.pushPose();
+        // 置いた向きに合わせて本体も回す（つり下げ部分はブロックのモデルが回っている）
+        var facing = be.getBlockState().getOptionalValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING);
+        if (facing.isPresent()) {
+            float y = (facing.get().toYRot() + 180F) % 360F;   // north=0, east=90, south=180, west=270（ブロックの y と同じ）
+            pose.translate(0.5, 0, 0.5);
+            pose.mulPose(Axis.YP.rotationDegrees(-y));
+            pose.translate(-0.5, 0, -0.5);
+        }
         pose.translate(0.5, 14 / 16.0, 0.5);
         pose.mulPose(Axis.ZP.rotationDegrees(a));
         pose.mulPose(Axis.XP.rotationDegrees(b));
