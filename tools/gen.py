@@ -293,7 +293,7 @@ WOOD_FURNITURE = [
     ("coffee_table", "のローテーブル", " Coffee Table", coffee_table, "basic", {}, (["HHH", "S S"], {"H": "H", "S": "L"}), 1),
     ("desk", "の机", " Desk", desk, "storage", dict(rows=1), (["HHH", "PCS"], {"H": "H", "P": "P", "C": "minecraft:chest", "S": "minecraft:stick"}), 1),
     ("shelf", "の壁の棚", " Wall Shelf", shelf, "basic", dict(wall=True), (["PPP", " S "], {"P": "H", "S": "minecraft:stick"}), 2),
-    ("cabinet", "のタンス", " Cabinet", cabinet, "storage", dict(rows=3), (["PPP", "PCP", "PPP"], {"P": "P", "C": "minecraft:chest"}), 1),
+    ("cabinet", "のタンス", " Cabinet", cabinet, "storage", dict(rows=3), (["PPP", "PCP", "PPP"], {"P": "H", "C": "minecraft:chest"}), 1),
     ("wardrobe", "のクローゼット", " Wardrobe", wardrobe, "storage", dict(rows=6, tall=True), (["PPP", "PCP", "PCP"], {"P": "P", "C": "minecraft:chest"}), 1),
     ("counter", "のキッチンカウンター", " Kitchen Counter", counter, "storage", dict(rows=2), (["SSS", "PCP", "PPP"], {"S": "minecraft:smooth_stone_slab", "P": "P", "C": "minecraft:chest"}), 1),
     ("chabudai", "のちゃぶ台", " Low Table (Chabudai)", chabudai, "basic", dict(tab="wa"), (["HHH", " L "], {"H": "H", "L": "L"}), 1),
@@ -892,6 +892,15 @@ add(F("garden_chair", "ガーデンチェア", "Garden Chair", "seat", [
     b(3, 0, 3, 4, 8, 4, "w"), b(12, 0, 3, 13, 8, 4, "w"), b(3, 0, 12, 4, 8, 13, "w"), b(12, 0, 12, 13, 8, 13, "w"), b(3, 8, 3, 13, 9, 13, "w"),
     b(3, 9, 12, 4, 20, 13, "w", shape=False), b(12, 9, 12, 13, 20, 13, "w", shape=False), b(4, 12, 12.3, 12, 19, 12.7, "w", shape=False)],
     {"w": WHITE_C}, seat=9, tool="pickaxe", sound="metal", recipe=(["I  ", "III", "I I"], {"I": "minecraft:iron_nugget"}), count=2))
+# カジノの椅子（スロットやパチンコの前に置く、まるい座面と背もたれの回転椅子）
+for c, cja, cen in (("red", "赤", "Red"), ("black", "黒", "Black"), ("blue", "青", "Blue"), ("purple", "紫", "Purple")):
+    add(F(f"casino_chair_{c}", f"カジノの椅子（{cja}）", f"{cen} Casino Chair", "seat", [
+        b(4, 0, 4, 12, 1, 12, "m"), b(7, 1, 7, 9, 7, 9, "m"), b(4, 4, 3, 12, 5, 4, "m", shape=False),
+        b(3, 7, 3, 13, 10, 13, "w"), b(2, 6.5, 2, 14, 7, 14, "m", shape=False),
+        b(3, 10, 12, 13, 20, 14, "w", shape=False), b(3, 20, 12, 13, 21, 14, "m", shape=False),
+        b(7, 9, 13, 9, 12, 14.5, "m", shape=False)],
+        {"w": f"minecraft:block/{c}_wool", "m": "minecraft:block/iron_block"}, seat=10, tool="pickaxe", sound="metal",
+        recipe=(["W  ", "WWW", " I "], {"W": f"minecraft:{c}_wool", "I": "minecraft:iron_ingot"}), count=2))
 
 # 動く家具
 add(F("ceiling_fan", "シーリングファン", "Ceiling Fan", "lamp", [b(7, 13, 7, 9, 16, 9, "k"), b(6, 10, 6, 10, 13, 10, "k"), b(6.5, 9, 6.5, 9.5, 10, 9.5, "g")],
