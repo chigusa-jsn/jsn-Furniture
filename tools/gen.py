@@ -1788,6 +1788,9 @@ def main():
     wj(f"{A}/lang/ja_jp.json", LANG_JA)
     wj(f"{A}/lang/en_us.json", LANG_EN)
     print(f"家具 {len(SPECS)}・ベッド {len(BEDS)}・ドア {len(DOORS)}・レシピ {len(RECIPES)}")
+    # 面の重なり（ちらつき）を直す
+    import fix_zfight
+    fix_zfight.main([f"{A}/models/block"])
 
 
 main()
